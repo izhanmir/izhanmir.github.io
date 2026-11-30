@@ -276,6 +276,25 @@ html[data-theme="light"] .ico-moon{display:block}
 .btn-ghost{color:var(--text);background:var(--surface);border-color:var(--border)}
 .btn-ghost:hover{transform:translateY(-2px);border-color:var(--border-2);background:var(--surface-2);box-shadow:0 12px 30px -18px rgba(0,0,0,.6)}
 .btn-sm{padding:10px 16px;font-size:12.5px;border-radius:10px}
+.cv-dd{position:relative;display:inline-flex}
+.cv-dd-btn .chev{width:14px;height:14px;transition:transform .25s var(--ease)}
+.cv-dd.open .cv-dd-btn .chev{transform:rotate(180deg)}
+.cv-menu{
+  position:absolute;top:calc(100% + 10px);right:0;min-width:248px;padding:8px;border-radius:14px;
+  background:var(--bg-2);border:1px solid var(--border-2);box-shadow:0 24px 60px -18px rgba(0,0,0,.75);
+  z-index:80;display:grid;gap:4px;
+  opacity:0;visibility:hidden;transform:translateY(-6px) scale(.98);transform-origin:top right;
+  transition:opacity .22s var(--ease),transform .22s var(--ease),visibility .22s;
+}
+.cv-dd.open .cv-menu{opacity:1;visibility:visible;transform:none}
+.hero-cta .cv-menu{left:0;right:auto;transform-origin:top left}
+.cv-menu a{
+  display:flex;flex-direction:column;gap:2px;padding:10px 12px;border-radius:10px;
+  text-decoration:none;color:var(--text);transition:background-color .2s var(--ease);
+}
+.cv-menu a:hover{background:var(--accent-soft)}
+.cv-menu a b{font-size:13px;font-weight:600;color:var(--text);display:flex;align-items:center;justify-content:space-between}
+.cv-menu a span{font-size:11.2px;color:var(--muted)}
 #burger{display:none}
 
 /* mobile menu */
@@ -392,9 +411,21 @@ html[data-theme="light"] .ico-moon{display:block}
 
 /* ============ ABOUT ============ */
 .about-grid{display:grid;grid-template-columns:1.15fr .85fr;gap:44px;align-items:start}
-.about-copy p{color:var(--text-2);font-size:1rem;line-height:1.8;margin-bottom:18px}
-.about-copy p:last-child{margin-bottom:0}
+.about-copy p{color:var(--text-2);font-size:1rem;line-height:1.8;margin-bottom:16px}
+.about-copy p:last-of-type{margin-bottom:0}
 .about-copy strong{color:var(--text);font-weight:600}
+.about-langs{
+  margin-top:24px;padding:18px 20px;border-radius:14px;
+  background:var(--surface);border:1px solid var(--border);
+  display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:12px;
+}
+.about-langs-lbl{font-size:11px;font-weight:600;letter-spacing:.14em;text-transform:uppercase;color:var(--muted)}
+.about-lang-pills{display:flex;flex-wrap:wrap;gap:8px}
+.lang-pill{
+  display:inline-flex;align-items:center;gap:6px;padding:6px 12px;border-radius:9px;
+  background:var(--surface-2);border:1px solid var(--border);font-size:12.5px;font-weight:600;color:var(--text);
+}
+.lang-pill span{font-size:11px;font-weight:500;color:var(--accent)}
 .journey{padding:30px 26px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px)}
 .journey h3{font-size:12px;letter-spacing:.16em;text-transform:uppercase;color:var(--muted);font-weight:600;margin-bottom:24px}
 .journey-step{display:flex;gap:16px;position:relative;padding-bottom:26px}
@@ -452,26 +483,44 @@ html[data-theme="light"] .ico-moon{display:block}
 
 /* ============ SKILLS ============ */
 .skills-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
-.skill-card{padding:28px;border-radius:var(--radius);background:var(--surface);border:1px solid var(--border);-webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);transition:transform .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease)}
-.skill-card:hover{border-color:var(--border-2);box-shadow:0 26px 60px -34px var(--glow)}
+.skill-card{
+  --sk:var(--accent);--sk-soft:rgba(62,168,255,.11);--sk-border:rgba(62,168,255,.26);
+  position:relative;overflow:hidden;padding:28px;border-radius:var(--radius);
+  background:var(--surface);border:1px solid var(--border);
+  -webkit-backdrop-filter:blur(14px);backdrop-filter:blur(14px);
+  transition:transform .4s var(--ease),border-color .4s var(--ease),box-shadow .4s var(--ease);
+}
+.skill-card::before{
+  content:"";position:absolute;top:0;left:0;right:0;height:1.5px;
+  background:linear-gradient(90deg,transparent,var(--sk),transparent);opacity:.65;
+}
+.skill-card:nth-child(2){--sk:var(--accent-2);--sk-soft:rgba(34,211,238,.10);--sk-border:rgba(34,211,238,.26)}
+.skill-card:nth-child(3){--sk:var(--violet);--sk-soft:rgba(139,123,255,.12);--sk-border:rgba(139,123,255,.28)}
+.skill-card:nth-child(4){--sk:#2ee6a8;--sk-soft:rgba(46,230,168,.10);--sk-border:rgba(46,230,168,.26)}
+html[data-theme="light"] .skill-card:nth-child(4){--sk:#0b8a5f;--sk-soft:rgba(11,138,95,.09);--sk-border:rgba(11,138,95,.26)}
+.skill-card:hover{border-color:var(--sk-border);box-shadow:0 26px 60px -34px var(--glow)}
 .skill-head{display:flex;align-items:center;gap:13px;margin-bottom:20px}
 .skill-ico{
   width:42px;height:42px;border-radius:12px;display:grid;place-items:center;flex:0 0 auto;
-  background:var(--accent-soft);border:1px solid rgba(62,168,255,.24);color:var(--accent);
+  background:var(--sk-soft);border:1px solid var(--sk-border);color:var(--sk);
 }
 .skill-ico svg{width:20px;height:20px}
-.skill-card:nth-child(2) .skill-ico{background:rgba(34,211,238,.10);border-color:rgba(34,211,238,.26);color:var(--accent-2)}
-.skill-card:nth-child(3) .skill-ico{background:rgba(139,123,255,.12);border-color:rgba(139,123,255,.28);color:var(--violet)}
-.skill-card:nth-child(4) .skill-ico{background:rgba(46,230,168,.10);border-color:rgba(46,230,168,.24);color:#2ee6a8}
 .skill-head h3{font-size:14.5px;font-weight:600;letter-spacing:-.01em}
 .skill-head span{display:block;font-size:11.5px;color:var(--muted);margin-top:2px;letter-spacing:.02em}
 .tags{display:flex;flex-wrap:wrap;gap:8px}
 .tag{
-  font-size:12.2px;font-weight:500;color:var(--text-2);
-  padding:6px 12px;border-radius:8px;background:var(--surface-2);border:1px solid var(--border);
+  display:inline-flex;align-items:center;gap:7px;
+  font-size:12.2px;font-weight:500;color:var(--text);
+  padding:6px 12px;border-radius:9px;
+  background:linear-gradient(135deg,var(--sk-soft),var(--surface-2));
+  border:1px solid var(--sk-border);
   transition:all .25s var(--ease);cursor:default;
 }
-.tag:hover{color:var(--accent);border-color:rgba(62,168,255,.4);background:var(--accent-soft);transform:translateY(-2px)}
+.tag::before{
+  content:"";width:5px;height:5px;border-radius:50%;flex:0 0 auto;
+  background:var(--sk);box-shadow:0 0 8px var(--sk);
+}
+.tag:hover{border-color:var(--sk);background:var(--sk-soft);box-shadow:0 10px 22px -12px var(--sk);transform:translateY(-2px)}
 
 /* ============ EDUCATION ============ */
 .edu-grid{display:grid;grid-template-columns:repeat(2,1fr);gap:20px}
@@ -614,6 +663,23 @@ html[data-theme="light"] .ico-moon{display:block}
   transition:all .3s var(--ease);min-width:0;
 }
 .c-card:hover{border-color:rgba(62,168,255,.4);transform:translateY(-2px);box-shadow:0 18px 40px -26px var(--glow)}
+.c-card-wrap{
+  display:flex;align-items:center;gap:12px;padding:17px 19px;border-radius:14px;
+  background:var(--surface-2);border:1px solid var(--border);transition:all .3s var(--ease);min-width:0;
+}
+.c-card-wrap:hover{border-color:rgba(62,168,255,.4);transform:translateY(-2px);box-shadow:0 18px 40px -26px var(--glow)}
+.c-card-main{display:flex;align-items:center;gap:15px;flex:1;min-width:0;text-decoration:none;color:inherit}
+.c-card-wrap span,.c-card span{font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--muted);font-weight:600}
+.c-card-wrap b,.c-card b{font-size:13.4px;font-weight:600;color:var(--text);word-break:break-word;line-height:1.4}
+.copy-btn{
+  display:inline-flex;align-items:center;gap:5px;padding:6px 10px;border-radius:8px;flex:0 0 auto;
+  background:var(--surface);border:1px solid var(--border);color:var(--text-2);
+  font-family:"Inter",sans-serif;font-size:11px;font-weight:600;cursor:pointer;
+  transition:all .2s var(--ease);
+}
+.copy-btn:hover{border-color:var(--accent);color:var(--accent);background:var(--accent-soft)}
+.copy-btn.copied{border-color:#2ee6a8;color:#2ee6a8;background:rgba(46,230,168,.12)}
+.copy-btn svg{width:13px;height:13px}
 .c-ico{
   width:42px;height:42px;border-radius:11px;display:grid;place-items:center;flex:0 0 auto;
   background:var(--accent-soft);border:1px solid rgba(62,168,255,.24);color:var(--accent);
@@ -795,10 +861,23 @@ footer{position:relative;z-index:2;margin-top:80px;border-top:1px solid var(--bo
         <svg class="ico-sun" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 2.5v2.2M12 19.3v2.2M2.5 12h2.2M19.3 12h2.2M5.2 5.2l1.6 1.6M17.2 17.2l1.6 1.6M18.8 5.2l-1.6 1.6M6.8 17.2l-1.6 1.6"/></svg>
         <svg class="ico-moon" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M20.5 14.2A8.6 8.6 0 1 1 9.8 3.5a6.9 6.9 0 0 0 10.7 10.7z"/></svg>
       </button>
-      <a class="btn btn-primary btn-sm" href="#cv">
-        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
-        Download CV
-      </a>
+      <div class="cv-dd">
+        <button class="btn btn-primary btn-sm cv-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">
+          <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
+          Download CV
+          <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+        </button>
+        <div class="cv-menu" role="menu">
+          <a href="cv/izhan-din-mir-resume.pdf" download="Izhan-Din-Mir-Resume.pdf" role="menuitem">
+            <b>India CV <span>PDF</span></b>
+            <span>Network Engineer · IT Support L1/L2</span>
+          </a>
+          <a href="cv/izhan-d-mir-uae-cv.pdf" download="Izhan-D-Mir-UAE-CV.pdf" role="menuitem">
+            <b>Dubai / UAE CV <span>PDF</span></b>
+            <span>IT Support Engineer · Systems &amp; Network</span>
+          </a>
+        </div>
+      </div>
       <button class="icon-btn" id="burger" type="button" aria-label="Open menu" aria-expanded="false" aria-controls="mobileMenu">
         <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 7h16M4 12h16M4 17h16"/></svg>
       </button>
@@ -843,9 +922,23 @@ footer{position:relative;z-index:2;margin-top:80px;border-top:1px solid var(--bo
         </div>
         <p class="hero-availability reveal d3">Open to relocate to Dubai / UAE · Available for remote work · 15-day notice period</p>
         <div class="hero-cta reveal d4">
-          <a class="btn btn-primary" href="#cv">
-            <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
-            Download CV</a>
+          <div class="cv-dd">
+            <button class="btn btn-primary cv-dd-btn" type="button" aria-haspopup="true" aria-expanded="false">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12"/><path d="M7.5 10.5 12 15l4.5-4.5"/><path d="M4 20h16"/></svg>
+              Download CV
+              <svg class="chev" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="m6 9 6 6 6-6"/></svg>
+            </button>
+            <div class="cv-menu" role="menu">
+              <a href="cv/izhan-din-mir-resume.pdf" download="Izhan-Din-Mir-Resume.pdf" role="menuitem">
+                <b>India CV <span>PDF</span></b>
+                <span>Network Engineer · IT Support L1/L2</span>
+              </a>
+              <a href="cv/izhan-d-mir-uae-cv.pdf" download="Izhan-D-Mir-UAE-CV.pdf" role="menuitem">
+                <b>Dubai / UAE CV <span>PDF</span></b>
+                <span>IT Support Engineer · Systems &amp; Network</span>
+              </a>
+            </div>
+          </div>
           <a class="btn btn-ghost" href="#experience">
             Explore My Experience
             <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12h14"/><path d="m13 6 6 6-6 6"/></svg>
@@ -915,11 +1008,17 @@ footer{position:relative;z-index:2;margin-top:80px;border-top:1px solid var(--bo
     </div>
     <div class="about-grid">
       <div class="about-copy reveal d1">
-        <p>I am an <strong>IT Support Engineer (L1/L2)</strong> with 2+ years of professional experience across IT support and web development, supporting 300+ users and managing 1,500+ IT assets with 98–100% SLA adherence.</p>
-        <p>My professional experience includes supporting enterprise users, resolving technical incidents in Zoho ITSM, managing IT infrastructure and asset lifecycles in Snipe-IT, and delivering 300+ responsive websites remotely for US-based clients.</p>
-        <p>My support skills include <strong>Windows and macOS troubleshooting</strong>, hardware and software support, and remote assistance with AnyDesk, TeamViewer and Quick Assist. I handle user account administration, <strong>Active Directory, Microsoft Entra ID, and MFA</strong>, alongside internal training in Microsoft Intune, Microsoft Defender, and endpoint security.</p>
-        <p>Alongside my professional responsibilities, I hold the <strong>Google Cybersecurity Professional Certificate</strong> and am pursuing a <strong>Master of Science in Information Security</strong> at IGNOU, strengthening my foundation in network security, LAN/WAN connectivity, digital forensics, and infrastructure security.</p>
-        <p>I am seeking <strong>IT Support (L1/L2), Network Engineer, or Junior System Engineer</strong> opportunities across India and Dubai / UAE, as well as remote roles.</p>
+        <p>I am an <strong>IT Support Engineer (L1/L2)</strong> with 2+ years of professional experience across enterprise IT support and remote web delivery—supporting <strong>300+ users</strong>, managing <strong>1,500+ IT assets in Snipe-IT</strong>, and resolving tickets in <strong>Zoho ITSM</strong> with 98–100% SLA adherence.</p>
+        <p>My day-to-day focus covers <strong>Windows &amp; macOS troubleshooting</strong>, <strong>Microsoft 365, Active Directory, Microsoft Entra ID (MFA)</strong>, and TCP/IP, DNS, DHCP, and LAN/WAN connectivity, alongside remote support via AnyDesk, TeamViewer, and Quick Assist.</p>
+        <p>Google Cybersecurity certified and pursuing an <strong>MSc in Information Security</strong> at IGNOU, I am seeking <strong>IT Support (L1/L2), Network Engineer, or Junior System Engineer</strong> roles across India, Dubai / UAE, or remote.</p>
+        <div class="about-langs" aria-label="Languages">
+          <div class="about-langs-lbl">Languages</div>
+          <div class="about-lang-pills">
+            <div class="lang-pill">English <span>Fluent</span></div>
+            <div class="lang-pill">Hindi <span>Fluent</span></div>
+            <div class="lang-pill">Urdu <span>Fluent</span></div>
+          </div>
+        </div>
       </div>
       <aside class="journey reveal d2" aria-label="Professional journey">
         <h3>Professional Journey</h3>
@@ -1017,10 +1116,11 @@ footer{position:relative;z-index:2;margin-top:80px;border-top:1px solid var(--bo
           <div><h3>Security &amp; Networking</h3><span>Defensive fundamentals</span></div>
         </div>
         <div class="tags">
-          <span class="tag">Incident Response Fundamentals</span><span class="tag">Packet Analysis (Wireshark)</span><span class="tag">Log Analysis (Linux)</span>
-          <span class="tag">OWASP Top 10</span><span class="tag">Identity &amp; Access Management (IAM)</span><span class="tag">Network Security</span>
-          <span class="tag">TCP/IP</span><span class="tag">OSI Model</span><span class="tag">DNS</span>
-          <span class="tag">DHCP</span><span class="tag">LAN/WAN Connectivity</span><span class="tag">Network Troubleshooting</span>
+          <span class="tag">TCP/IP</span><span class="tag">Network Troubleshooting</span><span class="tag">DNS</span>
+          <span class="tag">DHCP</span><span class="tag">LAN/WAN Connectivity</span><span class="tag">OSI Model</span>
+          <span class="tag">Network Security</span><span class="tag">Identity &amp; Access Management (IAM)</span>
+          <span class="tag">Packet Analysis (Wireshark)</span><span class="tag">Log Analysis (Linux)</span>
+          <span class="tag">Incident Response Fundamentals</span><span class="tag">OWASP Top 10</span>
         </div>
       </article>
       <article class="skill-card reveal d1" data-tilt>
@@ -1029,9 +1129,11 @@ footer{position:relative;z-index:2;margin-top:80px;border-top:1px solid var(--bo
           <div><h3>Systems &amp; IT Support</h3><span>End-user, identity &amp; service delivery</span></div>
         </div>
         <div class="tags">
-          <span class="tag">L1/L2 Technical Support</span><span class="tag">Help Desk Support</span><span class="tag">Windows Troubleshooting</span><span class="tag">macOS Troubleshooting</span><span class="tag">Active Directory</span>
-          <span class="tag">Microsoft Entra ID</span><span class="tag">User Account Management</span><span class="tag">MFA</span><span class="tag">IT Infrastructure</span><span class="tag">IT Asset Management</span>
-          <span class="tag">Hardware Installation</span><span class="tag">Microsoft 365</span><span class="tag">Remote Desktop Support</span><span class="tag">ITIL Incident &amp; Request Management</span>
+          <span class="tag">Microsoft 365</span><span class="tag">Microsoft Entra ID</span><span class="tag">Active Directory</span><span class="tag">MFA</span>
+          <span class="tag">Windows Troubleshooting</span><span class="tag">macOS Troubleshooting</span>
+          <span class="tag">L1/L2 Technical Support</span><span class="tag">Help Desk Support</span><span class="tag">User Account Management</span>
+          <span class="tag">IT Asset Management</span><span class="tag">IT Infrastructure</span>
+          <span class="tag">Hardware Installation</span><span class="tag">Remote Desktop Support</span><span class="tag">ITIL Incident &amp; Request Management</span>
         </div>
       </article>
       <article class="skill-card reveal d2" data-tilt>
@@ -1155,20 +1257,6 @@ footer{position:relative;z-index:2;margin-top:80px;border-top:1px solid var(--bo
       <div class="eyebrow">06 — Work</div>
       <h2>Projects</h2>
     </div>
-    <article class="project-card project-text reveal">
-      <div class="project-body">
-        <h3>Event Ease</h3>
-        <div class="project-sub">College Event Management Platform</div>
-        <p>Developed a web-based event management platform with HOD login, event handling, polls and a gallery.</p>
-        <ul>
-          <li>Implemented real-time data handling and authentication using Supabase.</li>
-          <li>Designed a responsive interface for accessibility across devices.</li>
-        </ul>
-        <div class="project-tags">
-          <span>HTML</span><span>CSS</span><span>JavaScript</span><span>Supabase</span>
-        </div>
-      </div>
-    </article>
     <article class="project-card reveal">
       <div class="project-visual project-screenshot">
         <img src="assets/projects/the-yellow-chilli-fresno.png" alt="The Yellow Chilli Fresno website screenshot" loading="lazy" decoding="async">
@@ -1208,30 +1296,6 @@ footer{position:relative;z-index:2;margin-top:80px;border-top:1px solid var(--bo
   </div>
 </section>
 
-<!-- ================= LANGUAGES ================= -->
-<section id="languages">
-  <div class="wrap">
-    <div class="section-head reveal">
-      <div class="eyebrow">07 — Communication</div>
-      <h2>Languages</h2>
-    </div>
-    <div class="lang-grid">
-      <div class="lang-card reveal">
-        <div class="lang-top"><h4>English</h4><span class="lang-level">Fluent</span></div>
-        <div class="lang-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-      </div>
-      <div class="lang-card reveal d1">
-        <div class="lang-top"><h4>Hindi</h4><span class="lang-level">Fluent</span></div>
-        <div class="lang-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-      </div>
-      <div class="lang-card reveal d2">
-        <div class="lang-top"><h4>Urdu</h4><span class="lang-level">Fluent</span></div>
-        <div class="lang-dots" aria-hidden="true"><i class="on"></i><i class="on"></i><i class="on"></i></div>
-      </div>
-    </div>
-  </div>
-</section>
-
 <!-- ================= CVS ================= -->
 <section id="cv" aria-labelledby="cv-heading">
   <div class="wrap">
@@ -1253,27 +1317,39 @@ footer{position:relative;z-index:2;margin-top:80px;border-top:1px solid var(--bo
     <div class="contact-shell reveal">
       <div class="contact-inner">
         <div class="contact-head">
-          <div class="eyebrow" style="justify-content:center">08 — Contact</div>
+          <div class="eyebrow" style="justify-content:center">07 — Contact</div>
           <h2>Let's Connect</h2>
           <p>Seeking IT Support (L1/L2), Network Engineer, and Junior System Engineer roles in India and Dubai / UAE, as well as remote opportunities. Currently based in Bengaluru, Karnataka, India; open to relocate to the UAE with a 15-day notice period.</p>
         </div>
 
         <div class="contact-split">
           <div class="contact-info">
-            <a class="c-card" href="mailto:iizhanmirr@gmail.com">
-              <div class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
-              <div class="c-body">
-                <span>Email</span>
-                <b>iizhanmirr@gmail.com</b>
-              </div>
-            </a>
-            <a class="c-card" href="tel:+917889920734">
-              <div class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg></div>
-              <div class="c-body">
-                <span>Phone</span>
-                <b>+91 7889920734</b>
-              </div>
-            </a>
+            <div class="c-card-wrap">
+              <a class="c-card-main" href="mailto:iizhanmirr@gmail.com">
+                <div class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="3" y="5" width="18" height="14" rx="2.5"/><path d="m3.5 7 8.5 6 8.5-6"/></svg></div>
+                <div class="c-body">
+                  <span>Email</span>
+                  <b>iizhanmirr@gmail.com</b>
+                </div>
+              </a>
+              <button class="copy-btn" type="button" data-copy="iizhanmirr@gmail.com" aria-label="Copy email address">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
+            <div class="c-card-wrap">
+              <a class="c-card-main" href="tel:+917889920734">
+                <div class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M6.5 3.5h3l1.5 4-2 1.5a12 12 0 0 0 6 6l1.5-2 4 1.5v3a2 2 0 0 1-2.2 2A17.5 17.5 0 0 1 4.5 5.7 2 2 0 0 1 6.5 3.5z"/></svg></div>
+                <div class="c-body">
+                  <span>Phone</span>
+                  <b>+91 7889920734</b>
+                </div>
+              </a>
+              <button class="copy-btn" type="button" data-copy="+917889920734" aria-label="Copy phone number">
+                <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><rect x="9" y="9" width="13" height="13" rx="2"/><path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"/></svg>
+                <span>Copy</span>
+              </button>
+            </div>
             <a class="c-card" href="https://wa.me/917889920734" target="_blank" rel="noopener noreferrer">
               <div class="c-ico"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"><path d="M21 11.5a8.5 8.5 0 0 1-8.5 8.5H4l-2 2V11.5a9.5 9.5 0 0 1 19 0z"/><path d="M7 11h10M7 15h6"/></svg></div>
               <div class="c-body">
@@ -2020,6 +2096,64 @@ footer{position:relative;z-index:2;margin-top:80px;border-top:1px solid var(--bo
       if (!avatarBox.contains(e.target)) closeAvatarZoom(true);
     });
   }
+
+  /* ---------- CV DROPDOWN ---------- */
+  var cvDrops = Array.prototype.slice.call(document.querySelectorAll(".cv-dd"));
+  function closeAllCvDrops() {
+    cvDrops.forEach(function (dd) {
+      dd.classList.remove("open");
+      var btn = dd.querySelector(".cv-dd-btn");
+      if (btn) btn.setAttribute("aria-expanded", "false");
+    });
+  }
+  cvDrops.forEach(function (dd) {
+    var btn = dd.querySelector(".cv-dd-btn");
+    if (!btn) return;
+    btn.addEventListener("click", function (e) {
+      e.stopPropagation();
+      var wasOpen = dd.classList.contains("open");
+      closeAllCvDrops();
+      if (!wasOpen) {
+        dd.classList.add("open");
+        btn.setAttribute("aria-expanded", "true");
+      }
+    });
+  });
+  document.addEventListener("click", function (e) {
+    if (!e.target.closest(".cv-dd")) closeAllCvDrops();
+  });
+  document.addEventListener("keydown", function (e) {
+    if (e.key === "Escape") closeAllCvDrops();
+  });
+
+  /* ---------- 1-CLICK COPY ---------- */
+  Array.prototype.forEach.call(document.querySelectorAll(".copy-btn"), function (btn) {
+    btn.addEventListener("click", function () {
+      var val = btn.getAttribute("data-copy") || "";
+      if (!val) return;
+      var lbl = btn.querySelector("span");
+      function markCopied() {
+        btn.classList.add("copied");
+        if (lbl) lbl.textContent = "Copied!";
+        setTimeout(function () {
+          btn.classList.remove("copied");
+          if (lbl) lbl.textContent = "Copy";
+        }, 1800);
+      }
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(val).then(markCopied).catch(function () {});
+      } else {
+        var ta = document.createElement("textarea");
+        ta.value = val;
+        ta.style.position = "fixed";
+        ta.style.opacity = "0";
+        document.body.appendChild(ta);
+        ta.select();
+        try { document.execCommand("copy"); markCopied(); } catch (err) {}
+        document.body.removeChild(ta);
+      }
+    });
+  });
 })();
 </script>
 </body>
