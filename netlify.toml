@@ -1,0 +1,26 @@
+[build]
+  publish = "."
+
+[[redirects]]
+  from = "/cv/izhan-din-mir-india-cv.pdf"
+  to = "/cv/izhan-din-mir-resume.pdf"
+  status = 301
+
+[[headers]]
+  for = "/cv/izhan-d-mir-uae-cv.pdf"
+  [headers.values]
+    Content-Type = "application/pdf"
+    Content-Disposition = 'attachment; filename="Izhan-D-Mir-UAE-CV.pdf"'
+    X-Content-Type-Options = "nosniff"
+
+[[redirects]]
+  from = "/cv/izhan-din-mir-cv.pdf"
+  to = "/cv/izhan-din-mir-resume.pdf"
+  status = 301
+
+[[headers]]
+  for = "/cv/izhan-din-mir-resume.pdf"
+  [headers.values]
+    Content-Type = "application/pdf"
+    Content-Disposition = 'attachment; filename="Izhan-Din-Mir-Resume.pdf"'
+    X-Content-Type-Options = "nosniff"
